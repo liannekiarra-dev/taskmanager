@@ -34,22 +34,20 @@ def add_task(tasks: list[dict], title:str, priority: str = "medium") -> list[dic
             f"Priority must be one of {VALID_PRIORITIES}, got{priority!r}"
         )
         
-        next_id = max((task["id"] for task in tasks), default=0) +1
-        new_task = {
+    next_id = max((task["id"] for task in tasks), default=0) +1
+    new_task = {
             "id": next_id,
             "title": title.strip(),
             "priority": priority,
             "done": False,
         }
-        return tasks + [new_task]
+    return tasks + [new_task]
 
 #function needs to return a list of task that matches priority argument 
 def tasks_with_priority(tasks:list[dict], priority:str) -> list[dict]:
     return [task for task in tasks if task.get("priority")==priority]
     
     
-    
-
 
 def complete_task(tasks: list[dict], task_id: int) -> list[dict]:
     """Return a new task list with the task of ``task_id`` marked done.
