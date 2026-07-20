@@ -1,0 +1,5 @@
+#initial environment wont run pytest correctly, it cannot find taskmanger, wont recognise it as a module beside tests (pytest version is also up to date)
+[tool.pytest.ini_options]
+pythonpath =["."]
+testpaths = ["tests"]
+# log: problem fixed, all 8 original test from source code passed
