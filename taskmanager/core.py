@@ -21,21 +21,32 @@ import json
 from pathlib import Path
 
 
-def add_task(tasks: list[dict], title: str) -> list[dict]:
-    """Return a new task list with one task appended.
+VALID_PRIORITIES = ("high", "medium", "low")
 
-    The new task is given the next integer id (one more than the current
-    highest, or 1 for the first task), the supplied title, and a ``done``
-    flag of ``False``.
-
-    Raises:
-        ValueError: if ``title`` is empty or only whitespace.
+def add_task(
+    tasks: list[dict], title: str, priority: str = "medium"
+) -> list[dict]:
+    """modified from original source code
     """
     if title is None or not title.strip():
         raise ValueError("Task title must not be empty")
+    if priority not in VALID_PRIORITIES:
+        raise ValueError(
+            f"Priority must be one of {VALID_PRIORITIES}, got {priority!r}"
+        )
     next_id = max((task["id"] for task in tasks), default=0) + 1
-    new_task = {"id": next_id, "title": title.strip(), "done": False}
+    new_task = {
+        "id": next_id,
+        "title": title.strip(),
+        "priority": priority,
+        "done": False,
+    }
     return tasks + [new_task]
+
+def tasks_with_priority(tasks: list[dict], priority: str) -> list[dict]:
+    """returns list with matched priority
+    """
+    return [task for task in tasks if task.get("priority") == priority]
 
 
 def complete_task(tasks: list[dict], task_id: int) -> list[dict]:
